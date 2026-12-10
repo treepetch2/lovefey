@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffc0cb">
+  <title>LOVE FEY ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- หน้านับถอยหลัง -->
+  <main id="countdownScreen">
+    <h1>LOVE FEY ❤️</h1>
+    <p id="countdownTitle">กำลังรอช่วงเวลาพิเศษ...</p>
+    <div id="timer">00:05</div>
+  </main>
+
+  <!-- หน้าขอเริ่มเสียง -->
+  <div id="permissionScreen" class="hidden">
+    <div class="permissionBox">
+      <h2>❤️ LOVE FEY ❤️</h2>
+      <p id="permissionText">
+        เค้ามีบางอย่างอยากให้เธอฟัง
+      </p>
+      <button id="allowButton">
+        เริ่มต้น ❤️
+      </button>
+      <p id="errorText"></p>
+    </div>
+  </div>
+
+  <!-- หน้าข้อความ -->
+  <main id="messageScreen" class="hidden">
+    <h1 id="message"></h1>
+
+    <button id="endingButton" class="hidden">
+      กดตรงนี้ ❤️
+    </button>
+  </main>
+
+  <!-- หน้าจอตอนจบและ Canvas พลุ -->
+  <div id="endingScreen" class="hidden">
+    <canvas id="fireworksCanvas"></canvas>
+  </div>
+
+  <!-- เสียงเพลง -->
+  <audio id="music2" preload="auto" playsinline>
+    <source src="lovefey.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

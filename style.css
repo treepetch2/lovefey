@@ -1,0 +1,220 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #ffc0cb;
+  color: #4a1c2c;
+  font-family: sans-serif;
+  transition: background 3s ease;
+}
+
+/* หน้าหลัก */
+
+#countdownScreen,
+#messageScreen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  z-index: 2;
+}
+
+#countdownScreen h1 {
+  font-size: 38px;
+}
+
+#countdownTitle {
+  font-size: 18px;
+}
+
+#timer {
+  margin-top: 20px;
+  font-size: 48px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ซ่อนหน้า */
+
+.hidden {
+  display: none !important;
+}
+
+/* หน้าขอเริ่มเสียง */
+
+#permissionScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: #0008;
+}
+
+.permissionBox {
+  width: 100%;
+  max-width: 350px;
+  padding: 30px 20px;
+  border-radius: 22px;
+  background: white;
+  text-align: center;
+  box-shadow: 0 10px 35px #0003;
+}
+
+.permissionBox h2 {
+  font-size: 25px;
+}
+
+.permissionBox p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+button {
+  padding: 15px 30px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 30px;
+  background: #e84c82;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+#errorText {
+  color: #d22;
+  font-size: 13px !important;
+}
+
+/* ข้อความ */
+
+#message {
+  max-width: 900px;
+  font-size: 90px;
+  line-height: 1.7;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+#message.show {
+  opacity: 1;
+}
+
+/* ปุ่มตอนจบ */
+
+#endingButton {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 1.5s ease,
+    transform 1.5s ease;
+}
+
+#endingButton.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* หัวใจลอย */
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 1;
+  pointer-events: none;
+  color: #ff4f91;
+  opacity: 0;
+  animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  80% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* หน้าจอตอนจบ */
+
+#endingScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  color: white;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+#endingScreen.show {
+  opacity: 1;
+}
+
+/* ตัวเลขนับถอยหลัง */
+
+#finalCountdown {
+  font-size: 75px;
+  font-weight: 300;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+#finalCountdown.hide {
+  opacity: 0;
+}
+
+body.dark {
+  background: black;
+}
+#endingScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: black;
+  opacity: 0;
+  transition: opacity 2s ease;
+  overflow: hidden;
+}
+
+#endingScreen.show {
+  opacity: 1;
+}
+
+#fireworksCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
